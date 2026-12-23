@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초등 5학년 수학 개념서 (1·2학기 전 단원)</title>
+  <meta name="description" content="초등 5학년 1학기·2학기 12개 단원 핵심 개념과 공식, 직접 움직여보는 수학 시뮬레이터, 확인 퀴즈로 공부하는 인터랙티브 개념서입니다." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="standalone-theme">
+    :root {
+      --background: #f4f6fb;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f8fafc;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #3b82f6;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #0f172a;
+        --card: #111827;
+        --sidebar: #0f172a;
+        --border: #1e293b;
+        --card-border: #1e293b;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #1e293b;
+        --secondary-foreground: #f1f5f9;
+        --accent: #60a5fa;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes popIn {
+      0% { transform: scale(0.97); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.2s ease-out; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.26s ease-in-out; }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 2px;
+      font-weight: 700;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .frac > span:last-child { padding: 1px 4px 0; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-3">
+    <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors">
+      ← 전체 학습 목록으로
+    </a>
+  </div>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-base font-bold shrink-0">∑</span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">초등 5학년 수학 개념서</h1>
+          </div>
+          <p class="mt-1.5 text-sm text-[var(--muted-foreground)]">
+            1·2학기 전 단원(12단원) 핵심 원리, 직접 해보는 실습 도구, 확인 퀴즈를 한곳에 모았습니다.
+          </p>
+        </div>
+
+        <div class="sm:min-w-[230px] space-y-2 bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)] font-medium">학습 완료 단원</span>
+            <span class="font-semibold text-[var(--foreground)] tabular-nums">
+              <span id="done-count">0</span> / 12 (<span id="done-pct">0</span>%)
+            </span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+            <div id="done-bar" class="h-full rounded-full bg-[var(--success)] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>최고 퀴즈 점수</span>
+            <strong id="best-quiz" class="text-[var(--foreground)] tabular-nums">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Tabs -->
+      <nav aria-label="메뉴" class="mt-5 pt-4 border-t border-[var(--border)] flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button id="tab-units" data-tab="units" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">
+          📖 단원별 개념
+        </button>
+        <button id="tab-formulas" data-tab="formulas" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">
+          📝 핵심 공식 모음
+        </button>
+        <button id="tab-quiz" data-tab="quiz" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">
+          ✅ 확인 퀴즈
+        </button>
+        <div class="flex-1"></div>
+        <button id="reset-btn" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--error)] hover:bg-[var(--background)] transition-colors cursor-pointer">
+          진도 초기화
+        </button>
+      </nav>
+    </header>
+
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg text-xs font-medium text-[var(--foreground)]"></div>
+
+    <main>
+      <!-- ============ TAB 1: UNITS ============ -->
+      <section id="view-units" class="space-y-4">
+        <!-- List view -->
+        <div id="units-list-wrap" class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-1.5">
+              <button data-sem="all" class="sem-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors">전체 (12)</button>
+              <button data-sem="1" class="sem-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors">5-1학기 (6)</button>
+              <button data-sem="2" class="sem-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors">5-2학기 (6)</button>
+            </div>
+            <input id="unit-search" type="search" placeholder="단원명 또는 개념 검색..." class="w-full sm:w-56 px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div id="units-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <!-- Detail view -->
+        <div id="unit-detail-wrap" class="hidden space-y-4 pop-in">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <button id="back-to-units" class="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+              ← 전체 단원 목록
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="unit-toggle-done" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer"></button>
+              <button id="unit-prev-btn" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">← 이전</button>
+              <button id="unit-next-btn" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">다음 →</button>
+            </div>
+          </div>
+
+          <article id="unit-detail-content" class="space-y-4"></article>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2: FORMULAS ============ -->
+      <section id="view-formulas" class="hidden space-y-4 pop-in">
+        <div id="formulas-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </section>
+
+      <!-- ============ TAB 3: QUIZ ============ -->
+      <section id="view-quiz" class="hidden space-y-4">
+        <div id="quiz-setup" class="max-w-xl mx-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5 pop-in">
+          <div>
+            <h2 class="text-lg font-bold text-[var(--foreground)]">초등 5학년 수학 확인 퀴즈</h2>
+            <p class="mt-1 text-xs text-[var(--muted-foreground)]">학기와 문제 수를 선택해 개념을 잘 이해했는지 점검해 보세요.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <label class="block space-y-1.5">
+              <span class="text-xs font-semibold text-[var(--foreground)]">출제 범위</span>
+              <select id="quiz-scope" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] cursor-pointer">
+                <option value="all">전체 (1·2학기)</option>
+                <option value="1">5학년 1학기만</option>
+                <option value="2">5학년 2학기만</option>
+              </select>
+            </label>
+            <label class="block space-y-1.5">
+              <span class="text-xs font-semibold text-[var(--foreground)]">문제 수</span>
+              <select id="quiz-count" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] cursor-pointer">
+                <option value="5">5문제 (가볍게)</option>
+                <option value="10" selected>10문제 (기본)</option>
+                <option value="15">15문제 (도전)</option>
+              </select>
+            </label>
+          </div>
+          <button id="quiz-start-btn" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer">
+            퀴즈 시작하기
+          </button>
+        </div>
+
+        <div id="quiz-active" class="hidden max-w-xl mx-auto space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span id="quiz-prog" class="font-semibold text-[var(--foreground)] tabular-nums">1 / 10</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums">정답 <strong id="quiz-score" class="text-[var(--success)]">0</strong></span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+              <div id="quiz-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5 pop-in">
+            <div class="space-y-2">
+              <span id="quiz-unit-badge" class="inline-block px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)]"></span>
+              <h3 id="quiz-q" class="text-lg sm:text-xl font-bold leading-snug text-[var(--foreground)]"></h3>
+            </div>
+            <div id="quiz-options" class="grid grid-cols-1 gap-2.5"></div>
+            <div id="quiz-explain" class="hidden rounded-xl border p-3.5 text-sm space-y-1"></div>
+            <button id="quiz-next-btn" class="hidden w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">다음 문제 →</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="hidden max-w-xl mx-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 text-center space-y-5 pop-in">
+          <div class="space-y-1.5">
+            <div id="quiz-emoji" class="text-4xl">🎉</div>
+            <h2 class="text-xl font-bold text-[var(--foreground)]">퀴즈 완료!</h2>
+            <p id="quiz-msg" class="text-sm text-[var(--muted-foreground)]"></p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 bg-[var(--background)] border border-[var(--border)] rounded-xl p-4">
+            <div><div class="text-xs text-[var(--muted-foreground)]">점수</div><div id="quiz-res-score" class="mt-1 text-2xl font-bold tabular-nums"></div></div>
+            <div><div class="text-xs text-[var(--muted-foreground)]">정답률</div><div id="quiz-res-pct" class="mt-1 text-2xl font-bold text-[var(--success)] tabular-nums"></div></div>
+            <div><div class="text-xs text-[var(--muted-foreground)]">오답</div><div id="quiz-res-wrong" class="mt-1 text-2xl font-bold text-[var(--error)] tabular-nums"></div></div>
+          </div>
+          <div id="quiz-wrong-wrap" class="hidden text-left space-y-2">
+            <h3 class="text-xs font-semibold text-[var(--muted-foreground)]">오답 정리</h3>
+            <div id="quiz-wrong-list" class="space-y-1.5"></div>
+          </div>
+          <div class="flex justify-center gap-2.5 flex-wrap">
+            <button id="quiz-retry-wrong" class="hidden px-4 py-2.5 rounded-xl bg-[var(--warning)] text-[var(--primary-foreground)] text-sm font-semibold cursor-pointer">틀린 문제 다시 풀기</button>
+            <button id="quiz-restart" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold cursor-pointer">새 퀴즈 시작</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-4">
+      완료한 단원과 최고 퀴즈 점수는 현재 브라우저에 자동 저장됩니다.
+    </footer>
+  </div>
+
+  <script>
+    // ---------- Curriculum Data ----------
+    const UNITS = [
+      {
+        id: '1-1', sem: 1, num: 1, title: '자연수의 혼합 계산',
+        summary: '덧셈·뺄셈·곱셈·나눗셈이 섞여 있는 식의 계산 순서를 익혀요.',
+        tags: ['계산 순서', '괄호', '혼합 계산'],
+        concepts: [
+          { h: '1. 덧셈·뺄셈 또는 곱셈·나눗셈만 있을 때', b: '앞에서부터 차례대로 계산합니다. 괄호 ( )가 있으면 괄호 안을 가장 먼저 계산해요.' },
+          { h: '2. 사칙연산이 모두 섞여 있을 때', b: '① 괄호 안 ( ) → ② 곱셈(×)·나눗셈(÷) (앞에서부터) → ③ 덧셈(+)·뺄셈(−) (앞에서부터) 순서로 계산합니다.' },
+        ],
+        formulas: ['( ) 안 → ×, ÷ → +, −'],
+        example: { q: '20 − (6 + 4) ÷ 2 × 3', steps: ['괄호 안: 6 + 4 = 10', '나눗셈(앞): 10 ÷ 2 = 5', '곱셈: 5 × 3 = 15', '뺄셈: 20 − 15 = 5'], a: '5' },
+        tip: '괄호가 없는 식에서 10 − 3 + 2를 할 때 뒤의 3 + 2를 먼저 더해서 5라고 쓰기 쉬워요! 반드시 앞에서부터 (10 − 3) + 2 = 9로 계산하세요.',
+        labType: 'order',
+      },
+      {
+        id: '1-2', sem: 1, num: 2, title: '약수와 배수',
+        summary: '어떤 수를 나누어떨어지게 하는 수와, 몇 배가 되는 수의 관계를 알아봐요.',
+        tags: ['약수', '배수', '최대공약수', '최소공배수'],
+        concepts: [
+          { h: '1. 약수와 배수', b: '어떤 수를 나누어떨어지게 하는 수를 그 수의 약수, 어떤 수를 1배, 2배, 3배… 한 수를 배수라고 합니다.' },
+          { h: '2. 공약수와 최대공약수 (GCD)', b: '두 수의 공통된 약수가 공약수, 그중 가장 큰 수가 최대공약수입니다. 모든 공약수는 최대공약수의 약수예요.' },
+          { h: '3. 공배수와 최소공배수 (LCM)', b: '두 수의 공통된 배수가 공배수, 그중 가장 작은 수가 최소공배수입니다. 모든 공배수는 최소공배수의 배수예요.' },
+        ],
+        formulas: ['최대공약수 × 최소공배수 = 두 수의 곱'],
+        example: { q: '12와 18의 최대공약수와 최소공배수는?', steps: ['12의 약수: 1, 2, 3, 4, 6, 12', '18의 약수: 1, 2, 3, 6, 9, 18', '공약수: 1, 2, 3, 6 → 최대공약수 = 6', '최소공배수 = 12 × 18 ÷ 6 = 36'], a: '최대공약수 6, 최소공배수 36' },
+        tip: '1은 모든 자연수의 약수이고, 모든 자연수는 자기 자신의 약수이자 배수입니다.',
+        labType: 'gcd',
+      },
+      {
+        id: '1-3', sem: 1, num: 3, title: '규칙과 대응',
+        summary: '변하는 두 양 사이의 규칙을 찾아 기호(△, ○)와 식으로 나타내요.',
+        tags: ['대응 관계', '규칙', '기호식'],
+        concepts: [
+          { h: '1. 대응 관계 찾기', b: '한 양이 1씩 늘어날 때 다른 양이 어떻게 변하는지 표로 정리하면 규칙이 쉽게 보입니다.' },
+          { h: '2. 기호를 사용하여 식으로 나타내기', b: '사각형의 수를 △, 필요한 막대 수를 ○라고 하면 ○ = △ × 4처럼 간단한 식으로 쓸 수 있어요.' },
+        ],
+        formulas: ['○ = △ + a (더하기 규칙)', '○ = △ × a (곱하기 규칙)'],
+        example: { q: '책상 1개에 의자가 2개씩 있다면, 책상 △개에 필요한 의자 ○개는?', steps: ['책상 1개 → 의자 2개', '책상 2개 → 의자 4개', '책상 3개 → 의자 6개', '의자 수 = 책상 수 × 2'], a: '○ = △ × 2' },
+        tip: '대응 관계가 맞는지 확인하려면 표에 있는 숫자를 2~3개 직접 넣어 확인하세요!',
+        labType: 'pattern',
+      },
+      {
+        id: '1-4', sem: 1, num: 4, title: '약분과 통분',
+        summary: '크기가 같은 분수를 만들고, 두 분수의 크기를 쉽게 비교해요.',
+        tags: ['기약분수', '약분', '통분', '크기 비교'],
+        concepts: [
+          { h: '1. 크기가 같은 분수와 약분', b: '분모와 분자에 0이 아닌 같은 수를 곱하거나 나누어도 분수의 크기는 같습니다. 더 이상 나눌 수 없을 때까지 나눈 분수를 기약분수라고 해요.' },
+          { h: '2. 통분과 크기 비교', b: '두 분수의 분모를 같게 만드는 것을 통분, 같게 만든 분모를 공통분모라고 합니다. 보통 두 분모의 최소공배수로 통분하면 계산이 가장 간단해요.' },
+        ],
+        formulas: ['약분: 분모·분자를 공약수로 나누기', '통분: 공통분모를 만들어 분자 비교'],
+        example: { q: '2/3 와 3/4 중 어느 분수가 더 클까요?', steps: ['3과 4의 최소공배수 = 12', '2/3 = 8/12', '3/4 = 9/12', '8/12 < 9/12 이므로 3/4가 더 큼'], a: '3/4' },
+        tip: '분자가 같을 때는 분모가 작을수록 더 큰 분수예요! (예: 1/3 > 1/5)',
+        labType: 'fraction',
+      },
+      {
+        id: '1-5', sem: 1, num: 5, title: '분수의 덧셈과 뺄셈',
+        summary: '분모가 다른 분수를 통분해 더하고 빼는 방법을 배워요.',
+        tags: ['통분', '대분수', '받아내림'],
+        concepts: [
+          { h: '1. 분모가 다른 분수의 덧셈', b: '먼저 두 분수를 통분한 뒤 분자끼리 더합니다. 결과가 가분수이면 대분수로, 약분 가능하면 기약분수로 정리해요.' },
+          { h: '2. 받아내림이 있는 대분수의 뺄셈', b: '분수끼리 뺄 수 없을 때는 앞의 자연수에서 1을 빌려와 분수 부분에 더한 뒤 뺍니다.' },
+        ],
+        formulas: ['a/b + c/d = (a×d + c×b) / (b×d)', '통분 → 분자 계산 → 약분·대분수 정리'],
+        example: { q: '1/2 + 1/3', steps: ['공통분모 = 6', '1/2 = 3/6, 1/3 = 2/6', '분자 더하기: 3 + 2 = 5'], a: '5/6' },
+        tip: '분모끼리 절대 더하거나 빼면 안 돼요! (1/2 + 1/3 ≠ 2/5)',
+        labType: 'fracCalc',
+      },
+      {
+        id: '1-6', sem: 1, num: 6, title: '다각형의 둘레와 넓이',
+        summary: '정다각형의 둘레와 여러 가지 사각형·삼각형의 넓이 공식을 완벽히 익혀요.',
+        tags: ['둘레', '평행사변형', '삼각형', '마름모', '사다리꼴'],
+        concepts: [
+          { h: '1. 정다각형과 직사각형의 둘레', b: '정다각형 둘레 = 한 변의 길이 × 변의 수, 직사각형 둘레 = (가로 + 세로) × 2 입니다.' },
+          { h: '2. 삼각형·사다리꼴·마름모에 ÷ 2가 붙는 이유', b: '같은 도형 2개를 붙이면 평행사변형이 되기 때문에, 평행사변형 넓이에서 2로 나누어 구합니다.' },
+        ],
+        formulas: [
+          '직사각형 넓이 = 가로 × 세로',
+          '평행사변형 넓이 = 밑변 × 높이',
+          '삼각형 넓이 = 밑변 × 높이 ÷ 2',
+          '마름모 넓이 = 한 대각선 × 다른 대각선 ÷ 2',
+          '사다리꼴 넓이 = (윗변 + 아랫변) × 높이 ÷ 2',
+        ],
+        example: { q: '윗변 4cm, 아랫변 6cm, 높이 5cm인 사다리꼴의 넓이는?', steps: ['(윗변 + 아랫변) = 4 + 6 = 10', '× 높이 = 10 × 5 = 50', '÷ 2 = 25'], a: '25 cm²' },
+        tip: '넓이 단위는 1 m² = 10,000 cm² (100 × 100)입니다. 0이 4개라는 걸 기억하세요!',
+        labType: 'area',
+      },
+      {
+        id: '2-1', sem: 2, num: 1, title: '수의 범위와 어림하기',
+        summary: '이상·이하·초과·미만을 수직선에 나타내고 올림·버림·반올림으로 어림해요.',
+        tags: ['이상·이하', '초과·미만', '올림·버림·반올림'],
+        concepts: [
+          { h: '1. 수의 범위 (경계값 포함 여부)', b: '이상(≥)·이하(≤)는 경계값을 포함(●)하고, 초과(>)·미만(<)은 경계값을 포함하지 않아요(○).' },
+          { h: '2. 올림·버림·반올림', b: '올림은 구하려는 자리 아래 수를 무조건 올리고, 버림은 무조건 버립니다. 반올림은 바로 아래 자리 숫자가 0~4이면 버림, 5~9이면 올림해요.' },
+        ],
+        formulas: ['이상(●, ≥) · 이하(●, ≤)', '초과(○, >) · 미만(○, <)', '반올림: 0~4 버림 / 5~9 올림'],
+        example: { q: '347을 반올림하여 백의 자리까지 나타내면?', steps: ['구하려는 자리: 백의 자리(3)', '바로 아래 자리(십의 자리): 4', '4는 0~4이므로 버림!'], a: '300' },
+        tip: '"십의 자리까지"와 "십의 자리에서"는 달라요! "십의 자리까지"는 일의 자리 숫자를 보고 어림합니다.',
+        labType: 'round',
+      },
+      {
+        id: '2-2', sem: 2, num: 2, title: '분수의 곱셈',
+        summary: '분수×자연수, 분수×분수의 원리를 넓이 모델과 약분으로 이해해요.',
+        tags: ['분수×자연수', '분수×분수', '대각선 약분'],
+        concepts: [
+          { h: '1. 곱셈의 기본 규칙', b: '분모는 분모끼리, 분자는 분자끼리 곱합니다. 곱하기 전에 분자와 분모 사이에 약분할 수 있으면 미리 약분하는 것이 훨씬 편해요.' },
+          { h: '2. 대분수의 곱셈', b: '대분수는 반드시 가분수로 고친 다음 곱셈을 계산하세요.' },
+        ],
+        formulas: ['(a/b) × (c/d) = (a × c) / (b × d)', '대분수 → 가분수로 변환 후 계산'],
+        example: { q: '2/3 × 3/4', steps: ['대각선 약분: 3과 3 → 1과 1, 2와 4 → 1과 2', '남은 수 곱하기: (1 × 1) / (1 × 2)'], a: '1/2' },
+        tip: '1보다 작은 진분수를 곱하면 결과는 원래 수보다 작아집니다! (예: 6 × 1/2 = 3)',
+        labType: 'fracMul',
+      },
+      {
+        id: '2-3', sem: 2, num: 3, title: '합동과 대칭',
+        summary: '모양과 크기가 같은 합동 도형, 선대칭·점대칭도형의 성질을 알아봐요.',
+        tags: ['합동', '대응점', '선대칭', '점대칭'],
+        concepts: [
+          { h: '1. 도형의 합동', b: '모양과 크기가 같아서 포개었을 때 완전히 겹쳐지는 두 도형을 합동이라고 합니다. 대응변의 길이와 대응각의 크기는 서로 같아요.' },
+          { h: '2. 선대칭도형과 점대칭도형', b: '한 직선(대칭축)을 따라 접었을 때 완전히 겹치면 선대칭도형, 한 점(대칭의 중심)을 기준으로 180° 돌렸을 때 처음과 완전히 겹치면 점대칭도형입니다.' },
+        ],
+        formulas: ['선대칭: 대칭축으로 접어 겹침', '점대칭: 대칭의 중심 기준 180° 회전'],
+        example: { q: '직사각형은 선대칭도형인가요, 점대칭도형인가요?', steps: ['가로·세로 가운데 선(대칭축 2개)으로 접으면 겹침 → 선대칭!', '중심점을 기준으로 180° 돌려도 겹침 → 점대칭!'], a: '둘 다 맞아요! (선대칭이면서 점대칭)' },
+        tip: '평행사변형은 180° 돌리면 겹치므로 점대칭도형이지만, 접어서는 겹치지 않으므로 선대칭도형이 아니에요!',
+        labType: 'symmetry',
+      },
+      {
+        id: '2-4', sem: 2, num: 4, title: '소수의 곱셈',
+        summary: '자연수 곱셈을 이용해 소수의 곱셈과 소수점 위치 규칙을 익혀요.',
+        tags: ['소수점 위치', '곱셈', '자릿수'],
+        concepts: [
+          { h: '1. 소수점 아래 자릿수의 합', b: '먼저 소수점을 없다고 생각하고 자연수의 곱셈처럼 계산한 뒤, 곱하는 두 수의 소수점 아래 자릿수를 더한 만큼 오른쪽에서부터 점을 찍습니다.' },
+          { h: '2. 곱의 크기 비교', b: '어떤 수에 1보다 큰 수를 곱하면 커지고, 1보다 작은 소수를 곱하면 원래 수보다 작아집니다.' },
+        ],
+        formulas: ['결과 소수 자리 수 = (첫 수 소수 자리) + (둘째 수 소수 자리)'],
+        example: { q: '1.2 × 0.3', steps: ['자연수 곱셈: 12 × 3 = 36', '소수 아래 자릿수: 1자리 + 1자리 = 2자리', '오른쪽에서 2자리 왼쪽에 점 찍기 → 0.36'], a: '0.36' },
+        tip: '계산 끝에 나오는 소수 맨 끝의 0은 생략해요. (예: 2.50 → 2.5)',
+        labType: 'decMul',
+      },
+      {
+        id: '2-5', sem: 2, num: 5, title: '직육면체',
+        summary: '직육면체·정육면체의 구성 요소, 성질, 겨냥도, 전개도를 이해해요.',
+        tags: ['면·모서리·꼭짓점', '정육면체', '전개도'],
+        concepts: [
+          { h: '1. 직육면체와 정육면체의 구성', b: '직사각형 6개로 둘러싸인 도형이 직육면체, 정사각형 6개로 둘러싸인 도형이 정육면체입니다. 둘 다 면 6개, 모서리 12개, 꼭짓점 8개를 가져요.' },
+          { h: '2. 겨냥도와 전개도', b: '겨냥도에서 보이는 모서리는 실선, 보이지 않는 모서리는 점선으로 그립니다. 전개도에서 마주 보는 면은 한 칸을 건너뛴 위치에 놓여요.' },
+        ],
+        formulas: ['면 = 6개 · 모서리 = 12개 · 꼭짓점 = 8개'],
+        example: { q: '한 모서리가 4cm인 정육면체의 모든 모서리 길이의 합은?', steps: ['정육면체는 모서리가 모두 12개이고 길이가 같음', '4 × 12 = 48'], a: '48 cm' },
+        tip: '직육면체에서 한 면과 평행한 면은 1개(마주 보는 면), 수직인 면은 4개(옆으로 맞닿은 면)입니다.',
+        labType: 'cube',
+      },
+      {
+        id: '2-6', sem: 2, num: 6, title: '평균과 가능성',
+        summary: '자료를 대표하는 평균을 구하고, 일이 일어날 가능성을 수와 말로 표현해요.',
+        tags: ['평균', '자료의 합', '가능성'],
+        concepts: [
+          { h: '1. 평균 구하기', b: '자료의 값을 모두 더해 자료의 수로 나눈 값이 평균입니다. 반대로 평균을 알면 (자료의 합 = 평균 × 자료의 수)로 총합을 구할 수 있어요.' },
+          { h: '2. 일이 일어날 가능성', b: '불가능하다(0) → 아닐 것 같다 → 반반이다(1/2) → ~일 것 같다 → 확실하다(1) 순으로 표현합니다.' },
+        ],
+        formulas: ['평균 = (자료 값의 합) ÷ (자료의 수)', '자료 값의 합 = 평균 × 자료의 수'],
+        example: { q: '수학 점수 80, 90, 85, 100, 95의 평균은?', steps: ['합: 80 + 90 + 85 + 100 + 95 = 450', '자료의 수: 5', '평균: 450 ÷ 5 = 90'], a: '90점' },
+        tip: '자료 중에 0이 있으면 반드시 자료의 수에 포함해서 나누어야 해요!',
+        labType: 'avg',
+      },
+    ];
+
+    const FORMULAS = [
+      { sem: '5-1', title: '1. 혼합 계산', items: ['( ) 안 → ×, ÷ (앞에서부터) → +, − (앞에서부터)'] },
+      { sem: '5-1', title: '2. 약수와 배수', items: ['공약수 = 최대공약수의 약수', '공배수 = 최소공배수의 배수', '최대공약수 × 최소공배수 = 두 수의 곱'] },
+      { sem: '5-1', title: '3. 규칙과 대응', items: ['○ = △ + a  /  ○ = △ − a', '○ = △ × a  /  ○ = △ ÷ a'] },
+      { sem: '5-1', title: '4~5. 약분·통분·분수 덧뺄셈', items: ['통분: 두 분모의 최소공배수로 공통분모 만들기', '분모가 다르면 통분 → 분자끼리 +, − → 기약분수 정리'] },
+      { sem: '5-1', title: '6. 다각형 둘레와 넓이', items: ['정다각형 둘레 = 한 변 × 변의 수', '직사각형 넓이 = 가로 × 세로', '평행사변형 넓이 = 밑변 × 높이', '삼각형 넓이 = 밑변 × 높이 ÷ 2', '마름모 넓이 = 대각선 × 다른 대각선 ÷ 2', '사다리꼴 넓이 = (윗변 + 아랫변) × 높이 ÷ 2', '1 m² = 10,000 cm²'] },
+      { sem: '5-2', title: '1. 수의 범위와 어림', items: ['이상(≥, ●) · 이하(≤, ●) → 경계 포함', '초과(>, ○) · 미만(<, ○) → 경계 미포함', '반올림: 바로 아래 자리 0~4 버림 / 5~9 올림'] },
+      { sem: '5-2', title: '2. 분수의 곱셈', items: ['(a/b) × (c/d) = (a × c) / (b × d)', '대분수는 가분수로 바꾼 뒤 대각선 약분 후 계산'] },
+      { sem: '5-2', title: '3. 합동과 대칭', items: ['합동: 대응변 길이 같음, 대응각 크기 같음', '선대칭: 대칭축 기준 반 접어 겹침', '점대칭: 대칭의 중심 기준 180° 회전해 겹침'] },
+      { sem: '5-2', title: '4. 소수의 곱셈', items: ['자연수처럼 곱한 뒤 소수점 아래 자릿수 합만큼 점 찍기', '1보다 작은 소수를 곱하면 원래 수보다 작아짐'] },
+      { sem: '5-2', title: '5. 직육면체', items: ['면 6개 · 모서리 12개 · 꼭짓점 8개', '평행한 면 1쌍(1개) · 수직인 면 4개'] },
+      { sem: '5-2', title: '6. 평균과 가능성', items: ['평균 = 자료 값의 합 ÷ 자료의 수', '가능성: 불가능(0) ~ 반반(1/2) ~ 확실(1)'] },
+    ];
+
+    const QUIZ_BANK = [
+      { id: 1, sem: 1, unit: '5-1 · 1단원 혼합 계산', q: '20 − (6 + 4) ÷ 2 × 3 을 계산하면?', opts: ['5', '10', '15', '25'], ans: 0, exp: '6+4=10 → 10÷2=5 → 5×3=15 → 20−15=5 입니다.' },
+      { id: 2, sem: 1, unit: '5-1 · 1단원 혼합 계산', q: '12 − 4 + 3 × 2 의 올바른 계산 결과는?', opts: ['14', '2', '22', '10'], ans: 0, exp: '곱셈 3×2=6 먼저! 그다음 앞에서부터 12−4+6 = 8+6 = 14.' },
+      { id: 3, sem: 1, unit: '5-1 · 2단원 약수와 배수', q: '12와 18의 최대공약수는 얼마일까요?', opts: ['6', '3', '9', '36'], ans: 0, exp: '공약수는 1, 2, 3, 6이므로 가장 큰 수는 6입니다.' },
+      { id: 4, sem: 1, unit: '5-1 · 2단원 약수와 배수', q: '6과 8의 최소공배수는 얼마일까요?', opts: ['24', '12', '48', '16'], ans: 0, exp: '6의 배수(6,12,18,24)와 8의 배수(8,16,24) 중 가장 작은 공통 배수는 24!' },
+      { id: 5, sem: 1, unit: '5-1 · 3단원 규칙과 대응', q: '연필이 1자루에 500원일 때, 연필 수 △와 가격 ○의 관계식은?', opts: ['○ = △ × 500', '○ = △ + 500', '△ = ○ × 500', '○ = △ − 500'], ans: 0, exp: '1자루 500원, 2자루 1000원…이므로 ○ = △ × 500입니다.' },
+      { id: 6, sem: 1, unit: '5-1 · 4단원 약분과 통분', q: '12/18 을 기약분수로 약분하면?', opts: ['2/3', '3/4', '4/6', '6/9'], ans: 0, exp: '최대공약수 6으로 분모·분자를 나누면 2/3가 됩니다.' },
+      { id: 7, sem: 1, unit: '5-1 · 5단원 분수의 덧뺄셈', q: '1/2 + 1/3 의 값은?', opts: ['5/6', '2/5', '3/5', '4/6'], ans: 0, exp: '공통분모 6으로 통분하면 3/6 + 2/6 = 5/6입니다.' },
+      { id: 8, sem: 1, unit: '5-1 · 6단원 다각형의 넓이', q: '밑변이 8cm, 높이가 5cm인 삼각형의 넓이는?', opts: ['20 cm²', '40 cm²', '13 cm²', '26 cm²'], ans: 0, exp: '삼각형 넓이 = 밑변 × 높이 ÷ 2 = 8 × 5 ÷ 2 = 20 cm².' },
+      { id: 9, sem: 1, unit: '5-1 · 6단원 다각형의 넓이', q: '윗변 4cm, 아랫변 6cm, 높이 5cm인 사다리꼴의 넓이는?', opts: ['25 cm²', '50 cm²', '30 cm²', '20 cm²'], ans: 0, exp: '(4 + 6) × 5 ÷ 2 = 10 × 5 ÷ 2 = 25 cm²입니다.' },
+      { id: 10, sem: 1, unit: '5-1 · 6단원 다각형의 넓이', q: '1 m² 는 몇 cm² 와 같을까요?', opts: ['10,000 cm²', '100 cm²', '1,000 cm²', '100,000 cm²'], ans: 0, exp: '1m = 100cm이므로 1m² = 100 × 100 = 10,000 cm²입니다.' },
+      { id: 11, sem: 2, unit: '5-2 · 1단원 수의 범위와 어림', q: '‘10 초과 15 이하’에 포함되는 자연수가 아닌 것은?', opts: ['10', '11', '14', '15'], ans: 0, exp: '초과는 경계값을 포함하지 않으므로 10은 제외됩니다!' },
+      { id: 12, sem: 2, unit: '5-2 · 1단원 수의 범위와 어림', q: '347을 반올림하여 백의 자리까지 나타내면?', opts: ['300', '350', '400', '340'], ans: 0, exp: '십의 자리 숫자가 4(0~4)이므로 버림하여 300이 됩니다.' },
+      { id: 13, sem: 2, unit: '5-2 · 2단원 분수의 곱셈', q: '2/3 × 3/4 을 기약분수로 나타내면?', opts: ['1/2', '6/7', '5/12', '2/4'], ans: 0, exp: '분자·분모를 약분하면 (1×1)/(1×2) = 1/2입니다.' },
+      { id: 14, sem: 2, unit: '5-2 · 3단원 합동과 대칭', q: '다음 중 선대칭도형은 아니지만 점대칭도형인 것은?', opts: ['평행사변형', '정사각형', '직사각형', '원'], ans: 0, exp: '평행사변형은 180° 돌리면 겹치지만 접어서는 겹치지 않아요.' },
+      { id: 15, sem: 2, unit: '5-2 · 4단원 소수의 곱셈', q: '1.2 × 0.3 을 계산하면?', opts: ['0.36', '3.6', '0.036', '36'], ans: 0, exp: '12 × 3 = 36, 소수점 아래 자릿수는 1+1=2자리이므로 0.36!' },
+      { id: 16, sem: 2, unit: '5-2 · 5단원 직육면체', q: '직육면체에서 한 면과 수직인 면은 모두 몇 개일까요?', opts: ['4개', '1개', '2개', '6개'], ans: 0, exp: '평행한 면은 1개(마주 보는 면), 수직인 면은 옆으로 맞닿은 4개입니다.' },
+      { id: 17, sem: 2, unit: '5-2 · 6단원 평균과 가능성', q: '세 수 4, 8, 12의 평균은?', opts: ['8', '6', '10', '24'], ans: 0, exp: '(4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8입니다.' },
+      { id: 18, sem: 2, unit: '5-2 · 6단원 평균과 가능성', q: '주사위(1~6)를 던졌을 때 7이 나올 가능성은?', opts: ['불가능하다', '아닐 것 같다', '반반이다', '확실하다'], ans: 0, exp: '주사위에는 7이 없으므로 나올 수 없습니다(가능성 0).' },
+    ];
+
+    // ---------- State & Storage ----------
+    const STORAGE_KEY = 'grade5_math_concepts_v1';
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { done: [], bestQuiz: null };
+        const p = JSON.parse(raw);
+        return { done: Array.isArray(p.done) ? p.done : [], bestQuiz: p.bestQuiz ?? null };
+      } catch { return { done: [], bestQuiz: null }; }
+    }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ done: [...state.done], bestQuiz: state.bestQuiz }));
+      } catch { /* ignore */ }
+    }
+
+    const saved = loadState();
+    const state = {
+      done: new Set(saved.done),
+      bestQuiz: saved.bestQuiz,
+      tab: 'units',
+      sem: 'all',
+      search: '',
+      activeUnitId: null,
+      quizList: [],
+      quizIdx: 0,
+      quizScore: 0,
+      quizWrong: [],
+      quizAnswered: false,
+    };
+
+    const $ = id => document.getElementById(id);
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function fracHtml(n, d) { return `<span class="frac"><span>${n}</span><span>${d}</span></span>`; }
+    function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+    function lcm(a, b) { return (a && b) ? Math.abs(a * b) / gcd(a, b) : 0; }
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('toast'); el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    function updateHeaderProgress() {
+      const n = state.done.size;
+      const pct = Math.round((n / UNITS.length) * 100);
+      $('done-count').textContent = n;
+      $('done-pct').textContent = pct;
+      $('done-bar').style.width = `${pct}%`;
+      $('best-quiz').textContent = state.bestQuiz !== null ? `${state.bestQuiz}%` : '-';
+    }
+
+    // ---------- Tabs ----------
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+          active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]'
+        }`;
+      });
+      ['units', 'formulas', 'quiz'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== tab));
+      if (tab === 'formulas') renderFormulas();
+    }
+
+    // ---------- Units List ----------
+    function renderSemButtons() {
+      document.querySelectorAll('.sem-btn').forEach(btn => {
+        const active = btn.dataset.sem === state.sem;
+        btn.className = `sem-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+          active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]'
+        }`;
+      });
+    }
+
+    function renderUnitsGrid() {
+      renderSemButtons();
+      const q = state.search.trim().toLowerCase();
+      const list = UNITS.filter(u => {
+        if (state.sem !== 'all' && String(u.sem) !== state.sem) return false;
+        if (!q) return true;
+        return u.title.toLowerCase().includes(q) || u.summary.toLowerCase().includes(q) || u.tags.some(t => t.toLowerCase().includes(q));
+      });
+      $('units-grid').innerHTML = list.map(u => {
+        const isDone = state.done.has(u.id);
+        return `
+          <button data-open-unit="${u.id}" class="text-left bg-[var(--card)] border ${isDone ? 'border-[var(--success)]' : 'border-[var(--border)]'} rounded-2xl p-4 flex flex-col gap-2.5 hover:border-[var(--primary)] transition-all cursor-pointer">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="px-2 py-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--muted-foreground)]">5-${u.sem} · ${u.num}단원</span>
+              ${isDone ? `<span class="text-xs font-bold text-[var(--success)]">✓ 완료</span>` : `<span class="text-xs text-[var(--muted-foreground)]">실습 포함</span>`}
+            </div>
+            <h3 class="text-base font-bold text-[var(--foreground)]">${esc(u.title)}</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(u.summary)}</p>
+            <div class="mt-auto pt-1 flex flex-wrap gap-1.5">
+              ${u.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-[var(--background)] text-xs text-[var(--muted-foreground)]">#${esc(t)}</span>`).join('')}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ---------- Unit Detail + Interactive Labs ----------
+    function openUnit(unitId) {
+      const idx = UNITS.findIndex(u => u.id === unitId);
+      if (idx < 0) return;
+      state.activeUnitId = unitId;
+      const u = UNITS[idx];
+
+      $('units-list-wrap').classList.add('hidden');
+      $('unit-detail-wrap').classList.remove('hidden');
+
+      $('unit-prev-btn').disabled = idx === 0;
+      $('unit-prev-btn').style.opacity = idx === 0 ? '0.45' : '1';
+      $('unit-next-btn').disabled = idx === UNITS.length - 1;
+      $('unit-next-btn').style.opacity = idx === UNITS.length - 1 ? '0.45' : '1';
+
+      renderDoneToggleBtn(u.id);
+
+      $('unit-detail-content').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-2">
+          <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+            <span class="px-2.5 py-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold">5학년 ${u.sem}학기 · ${u.num}단원</span>
+          </div>
+          <h2 class="text-2xl font-bold text-[var(--foreground)]">${esc(u.title)}</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">${esc(u.summary)}</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">💡 핵심 개념 정리</h3>
+            <div class="space-y-3">
+              ${u.concepts.map(c => `
+                <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+                  <div class="text-xs font-bold text-[var(--foreground)]">${esc(c.h)}</div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(c.b)}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="space-y-1.5 pt-1">
+              <div class="text-xs font-bold text-[var(--foreground)]">📌 꼭 외울 공식</div>
+              ${u.formulas.map(f => `<div class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">${esc(f)}</div>`).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">✏️ 대표 예제 풀이</h3>
+              <div class="px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-bold text-[var(--foreground)]">${esc(u.example.q)}</div>
+              <ol class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-decimal list-inside">
+                ${u.example.steps.map(s => `<li>${esc(s)}</li>`).join('')}
+              </ol>
+              <div class="px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--success)] text-xs font-bold text-[var(--success)]">정답: ${esc(u.example.a)}</div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--warning)] rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-bold text-[var(--warning)]">⚠️ 실수 주의 팁</div>
+              <p class="text-xs text-[var(--foreground)] leading-relaxed">${esc(u.tip)}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">🧪 직접 해보는 개념 실습</h3>
+          <div id="lab-root"></div>
+        </div>
+      `;
+
+      mountLab(u.labType);
+    }
+
+    function renderDoneToggleBtn(id) {
+      const btn = $('unit-toggle-done');
+      const isDone = state.done.has(id);
+      btn.textContent = isDone ? '✓ 학습 완료됨' : '학습 완료 표시';
+      btn.className = isDone
+        ? 'px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)] cursor-pointer'
+        : 'px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--success)] cursor-pointer';
+    }
+
+    // ---------- Interactive Labs ----------
+    function mountLab(type) {
+      const root = $('lab-root');
+      if (type === 'order') {
+        const samples = [
+          { expr: '12 + (8 − 2) × 3 ÷ 2', steps: ['① 괄호 안: 8 − 2 = 6', '② 곱셈: 6 × 3 = 18', '③ 나눗셈: 18 ÷ 2 = 9', '④ 덧셈: 12 + 9 = 21'], ans: '21' },
+          { expr: '30 − 12 ÷ 3 × 2', steps: ['① 나눗셈(앞): 12 ÷ 3 = 4', '② 곱셈: 4 × 2 = 8', '③ 뺄셈: 30 − 8 = 22'], ans: '22' },
+          { expr: '(15 − 7) × (2 + 3)', steps: ['① 앞 괄호: 15 − 7 = 8', '② 뒤 괄호: 2 + 3 = 5', '③ 곱셈: 8 × 5 = 40'], ans: '40' },
+        ];
+        let si = 0, step = 0;
+        const draw = () => {
+          const cur = samples[si];
+          root.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-2">
+                ${samples.map((s, i) => `<button data-s="${i}" class="ord-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${i===si ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)]'}">${esc(s.expr)}</button>`).join('')}
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center text-lg font-bold">${esc(cur.expr)} = ${step >= cur.steps.length ? `<span class="text-[var(--success)]">${cur.ans}</span>` : '?'}</div>
+              <div class="space-y-1.5">
+                ${cur.steps.slice(0, step).map(st => `<div class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-medium pop-in">${esc(st)}</div>`).join('')}
+              </div>
+              <div class="flex gap-2">
+                <button id="ord-next" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">${step < cur.steps.length ? '다음 단계 보기' : '처음부터 보기'}</button>
+              </div>
+            </div>`;
+          root.querySelectorAll('.ord-btn').forEach(b => b.onclick = () => { si = Number(b.dataset.s); step = 0; draw(); });
+          $('ord-next').onclick = () => { step = step < cur.steps.length ? step + 1 : 0; draw(); };
+        };
+        draw();
+      } else if (type === 'gcd') {
+        const calc = (a, b) => {
+          a = Math.max(1, Math.min(100, a)); b = Math.max(1, Math.min(100, b));
+          const divs = n => { const r = []; for (let i = 1; i <= n; i++) if (n % i === 0) r.push(i); return r; };
+          const da = divs(a), db = divs(b);
+          const comm = da.filter(x => db.includes(x));
+          const g = gcd(a, b), l = lcm(a, b);
+          $('gcd-out').innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>${a}의 약수:</strong> ${da.map(x => comm.includes(x) ? `<span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">${x}</span>` : x).join(', ')}</div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>${b}의 약수:</strong> ${db.map(x => comm.includes(x) ? `<span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">${x}</span>` : x).join(', ')}</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">공약수</div><div class="mt-1 font-bold text-sm">${comm.join(', ')}</div></div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--success)]"><div class="text-[var(--muted-foreground)]">최대공약수</div><div class="mt-1 font-bold text-lg text-[var(--success)]">${g}</div></div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--primary)]"><div class="text-[var(--muted-foreground)]">최소공배수</div><div class="mt-1 font-bold text-lg text-[var(--primary)]">${l}</div></div>
+            </div>`;
+        };
+        root.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <label class="flex items-center gap-2">수 A <input id="gcd-a" type="number" min="1" max="100" value="12" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm font-bold text-center" /></label>
+              <label class="flex items-center gap-2">수 B <input id="gcd-b" type="number" min="1" max="100" value="18" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm font-bold text-center" /></label>
+            </div>
+            <div id="gcd-out" class="space-y-2.5"></div>
+          </div>`;
+        const up = () => calc(Number($('gcd-a').value) || 1, Number($('gcd-b').value) || 1);
+        $('gcd-a').oninput = up; $('gcd-b').oninput = up; up();
+      } else if (type === 'pattern') {
+        root.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="flex flex-wrap items-center gap-3">
+              <select id="pat-rule" class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold">
+                <option value="mul">규칙: ○ = △ × k (곱하기)</option>
+                <option value="add">규칙: ○ = △ + k (더하기)</option>
+              </select>
+              <label class="flex items-center gap-2">k = <strong id="pat-k-val" class="text-[var(--primary)]">4</strong>
+                <input id="pat-k" type="range" min="1" max="9" value="4" class="accent-[var(--primary)]" />
+              </label>
+            </div>
+            <div id="pat-table" class="overflow-x-auto"></div>
+          </div>`;
+        const draw = () => {
+          const rule = $('pat-rule').value, k = Number($('pat-k').value);
+          $('pat-k-val').textContent = k;
+          const xs = [1, 2, 3, 4, 5, 6];
+          const ys = xs.map(x => rule === 'mul' ? x * k : x + k);
+          $('pat-table').innerHTML = `
+            <div class="mb-2 text-xs font-bold text-[var(--foreground)]">관계식: ○ = △ ${rule === 'mul' ? '×' : '+'} ${k}</div>
+            <table class="w-full text-center border-collapse rounded-xl overflow-hidden text-xs">
+              <tr class="bg-[var(--background)]"><th class="border border-[var(--border)] p-2">△</th>${xs.map(x => `<td class="border border-[var(--border)] p-2 font-semibold">${x}</td>`).join('')}</tr>
+              <tr><th class="border border-[var(--border)] p-2 bg-[var(--background)]">○</th>${ys.map(y => `<td class="border border-[var(--border)] p-2 font-bold text-[var(--primary)]">${y}</td>`).join('')}</tr>
+            </table>`;
+        };
+        $('pat-rule').onchange = draw; $('pat-k').oninput = draw; draw();
+      } else if (type === 'fraction') {
+        root.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+                <div class="font-bold">분수 A: <span id="fa-lbl">2/3</span></div>
+                <label class="flex items-center gap-2">분자 <input id="fa-n" type="range" min="1" max="11" value="2" class="flex-1 accent-[var(--primary)]" /></label>
+                <label class="flex items-center gap-2">분모 <input id="fa-d" type="range" min="2" max="12" value="3" class="flex-1 accent-[var(--primary)]" /></label>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+                <div class="font-bold">분수 B: <span id="fb-lbl">3/4</span></div>
+                <label class="flex items-center gap-2">분자 <input id="fb-n" type="range" min="1" max="11" value="3" class="flex-1 accent-[var(--success)]" /></label>
+                <label class="flex items-center gap-2">분모 <input id="fb-d" type="range" min="2" max="12" value="4" class="flex-1 accent-[var(--success)]" /></label>
+              </div>
+            </div>
+            <div id="frac-bars" class="space-y-2.5"></div>
+          </div>`;
+        const draw = () => {
+          const ad = Number($('fa-d').value), bd = Number($('fb-d').value);
+          const an = Math.min(ad, Number($('fa-n').value)), bn = Math.min(bd, Number($('fb-n').value));
+          $('fa-n').max = ad; $('fb-n').max = bd;
+          $('fa-n').value = an; $('fb-n').value = bn;
+          const ga = gcd(an, ad), gb = gcd(bn, bd);
+          $('fa-lbl').textContent = `${an}/${ad} (기약: ${an/ga}/${ad/ga})`;
+          $('fb-lbl').textContent = `${bn}/${bd} (기약: ${bn/gb}/${bd/gb})`;
+          const L = lcm(ad, bd);
+          const an2 = an * (L / ad), bn2 = bn * (L / bd);
+          const cmp = an2 === bn2 ? '=' : (an2 > bn2 ? '>' : '<');
+          $('frac-bars').innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2"><span class="w-10 font-bold">A</span><div class="flex-1 h-7 rounded-lg overflow-hidden border border-[var(--border)] flex">${Array.from({length:ad},(_,i)=>`<div class="flex-1 border-r last:border-r-0 border-[var(--border)]" style="background:${i<an?'var(--primary)':'var(--background)'}"></div>`).join('')}</div></div>
+              <div class="flex items-center gap-2"><span class="w-10 font-bold">B</span><div class="flex-1 h-7 rounded-lg overflow-hidden border border-[var(--border)] flex">${Array.from({length:bd},(_,i)=>`<div class="flex-1 border-r last:border-r-0 border-[var(--border)]" style="background:${i<bn?'var(--success)':'var(--background)'}"></div>`).join('')}</div></div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center text-sm font-bold">
+              통분 (공통분모 ${L}): ${fracHtml(an2, L)} <span class="mx-2 text-[var(--primary)]">${cmp}</span> ${fracHtml(bn2, L)}
+            </div>`;
+        };
+        ['fa-n','fa-d','fb-n','fb-d'].forEach(id => $(id).oninput = draw);
+        draw();
+      } else if (type === 'fracCalc') {
+        root.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-center gap-2 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <input id="fc-n1" type="number" min="1" max="12" value="1" class="w-12 p-1.5 text-center rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold" /> /
+              <input id="fc-d1" type="number" min="2" max="12" value="2" class="w-12 p-1.5 text-center rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold" />
+              <select id="fc-op" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold text-sm">
+                <option value="+">+</option><option value="-">−</option>
+              </select>
+              <input id="fc-n2" type="number" min="1" max="12" value="1" class="w-12 p-1.5 text-center rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold" /> /
+              <input id="fc-d2" type="number" min="2" max="12" value="3" class="w-12 p-1.5 text-center rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold" />
+            </div>
+            <div id="fc-out" class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-2"></div>
+          </div>`;
+        const draw = () => {
+          const n1 = Math.max(1, Number($('fc-n1').value)||1), d1 = Math.max(2, Number($('fc-d1').value)||2);
+          const n2 = Math.max(1, Number($('fc-n2').value)||1), d2 = Math.max(2, Number($('fc-d2').value)||2);
+          const op = $('fc-op').value;
+          const L = lcm(d1, d2);
+          const a = n1 * (L / d1), b = n2 * (L / d2);
+          if (op === '-' && a < b) {
+            $('fc-out').innerHTML = `<div class="text-[var(--error)] font-bold">앞 분수가 더 작아요! 두 분수를 바꿔 보세요.</div>`;
+            return;
+          }
+          const num = op === '+' ? a + b : a - b;
+          const g = gcd(num, L);
+          const rn = num / g, rd = L / g;
+          const mixed = num === 0 ? '0' : (rn >= rd ? `${Math.floor(rn/rd)}${rn%rd ? ' ' + fracHtml(rn%rd, rd) : ''}` : fracHtml(rn, rd));
+          $('fc-out').innerHTML = `
+            <div class="text-xs text-[var(--muted-foreground)]">① 공통분모 ${L}로 통분: ${fracHtml(a, L)} ${op} ${fracHtml(b, L)} = ${fracHtml(num, L)}</div>
+            <div class="text-sm font-bold text-[var(--success)]">② 정답(기약분수): ${mixed}</div>`;
+        };
+        ['fc-n1','fc-d1','fc-n2','fc-d2','fc-op'].forEach(id => $(id).oninput = draw);
+        draw();
+      } else if (type === 'area') {
+        root.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="flex flex-wrap gap-1.5" id="area-btns">
+              ${[['rect','직사각형'],['para','평행사변형'],['tri','삼각형'],['rhom','마름모'],['trap','사다리꼴']].map(([k,n],i)=>`<button data-shape="${k}" class="area-btn px-3 py-1.5 rounded-xl font-semibold border cursor-pointer ${i===0?'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]':'bg-[var(--background)] border-[var(--border)]'}">${n}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div id="area-controls" class="space-y-2.5 p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"></div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col items-center gap-2">
+                <svg id="area-svg" viewBox="0 0 260 150" class="w-full max-w-[260px] h-[145px]"></svg>
+                <div id="area-formula" class="text-xs font-bold text-[var(--foreground)] text-center"></div>
+              </div>
+            </div>
+          </div>`;
+        let shape = 'rect', a = 8, b = 5, c = 4;
+        const drawShape = () => {
+          const ctrl = $('area-controls');
+          const lbl = shape === 'rhom' ? ['대각선 1', '대각선 2'] : (shape === 'rect' ? ['가로', '세로'] : ['밑변', '높이']);
+          ctrl.innerHTML = `
+            ${shape === 'trap' ? `<label class="flex items-center justify-between gap-2"><span>윗변 <strong>${c}cm</strong></span><input id="sh-c" type="range" min="2" max="10" value="${c}" class="w-36 accent-[var(--primary)]" /></label>` : ''}
+            <label class="flex items-center justify-between gap-2"><span>${lbl[0]} <strong>${a}cm</strong></span><input id="sh-a" type="range" min="2" max="12" value="${a}" class="w-36 accent-[var(--primary)]" /></label>
+            <label class="flex items-center justify-between gap-2"><span>${lbl[1]} <strong>${b}cm</strong></span><input id="sh-b" type="range" min="2" max="8" value="${b}" class="w-36 accent-[var(--primary)]" /></label>
+          `;
+          $('sh-a').oninput = e => { a = Number(e.target.value); drawShape(); };
+          $('sh-b').oninput = e => { b = Number(e.target.value); drawShape(); };
+          if ($('sh-c')) $('sh-c').oninput = e => { c = Number(e.target.value); drawShape(); };
+
+          const s = 14, cx = 130, cy = 75;
+          const W = a * s, H = b * s;
+          let svg = '', text = '';
+          if (shape === 'rect') {
+            svg = `<rect x="${cx-W/2}" y="${cy-H/2}" width="${W}" height="${H}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2.5" rx="2"/>
+                   <text x="${cx}" y="${cy+H/2+18}" text-anchor="middle" fill="var(--foreground)" font-size="12">${a}cm</text>
+                   <text x="${cx+W/2+8}" y="${cy+4}" fill="var(--foreground)" font-size="12">${b}cm</text>`;
+            text = `${a} × ${b} = ${a*b} cm²`;
+          } else if (shape === 'para') {
+            const sk = 22;
+            svg = `<polygon points="${cx-W/2+sk},${cy-H/2} ${cx+W/2+sk},${cy-H/2} ${cx+W/2-sk},${cy+H/2} ${cx-W/2-sk},${cy+H/2}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2.5"/>
+                   <line x1="${cx-W/2+sk}" y1="${cy-H/2}" x2="${cx-W/2+sk}" y2="${cy+H/2}" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                   <text x="${cx-sk}" y="${cy+H/2+18}" text-anchor="middle" fill="var(--foreground)" font-size="12">밑변 ${a}</text>
+                   <text x="${cx-W/2+sk+6}" y="${cy}" fill="var(--error)" font-size="12">${b}</text>`;
+            text = `${a} × ${b} = ${a*b} cm²`;
+          } else if (shape === 'tri') {
+            svg = `<polygon points="${cx},${cy-H/2} ${cx+W/2},${cy+H/2} ${cx-W/2},${cy+H/2}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2.5"/>
+                   <line x1="${cx}" y1="${cy-H/2}" x2="${cx}" y2="${cy+H/2}" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                   <text x="${cx}" y="${cy+H/2+18}" text-anchor="middle" fill="var(--foreground)" font-size="12">밑변 ${a}</text>
+                   <text x="${cx+6}" y="${cy+4}" fill="var(--error)" font-size="12">${b}</text>`;
+            text = `${a} × ${b} ÷ 2 = ${(a*b)/2} cm²`;
+          } else if (shape === 'rhom') {
+            svg = `<polygon points="${cx},${cy-H/2} ${cx+W/2},${cy} ${cx},${cy+H/2} ${cx-W/2},${cy}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2.5"/>
+                   <line x1="${cx-W/2}" y1="${cy}" x2="${cx+W/2}" y2="${cy}" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                   <line x1="${cx}" y1="${cy-H/2}" x2="${cx}" y2="${cy+H/2}" stroke="var(--success)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                   <text x="${cx}" y="${cy+H/2+18}" text-anchor="middle" fill="var(--foreground)" font-size="12">대각선 ${a}, ${b}</text>`;
+            text = `${a} × ${b} ÷ 2 = ${(a*b)/2} cm²`;
+          } else {
+            const U = c * s;
+            svg = `<polygon points="${cx-U/2},${cy-H/2} ${cx+U/2},${cy-H/2} ${cx+W/2},${cy+H/2} ${cx-W/2},${cy+H/2}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2.5"/>
+                   <line x1="${cx-U/2}" y1="${cy-H/2}" x2="${cx-U/2}" y2="${cy+H/2}" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                   <text x="${cx}" y="${cy-H/2-6}" text-anchor="middle" fill="var(--foreground)" font-size="12">${c}cm</text>
+                   <text x="${cx}" y="${cy+H/2+18}" text-anchor="middle" fill="var(--foreground)" font-size="12">${a}cm</text>`;
+            text = `(${c} + ${a}) × ${b} ÷ 2 = ${((c+a)*b)/2} cm²`;
+          }
+          $('area-svg').innerHTML = svg;
+          $('area-formula').textContent = `넓이 = ${text}`;
+        };
+        root.querySelectorAll('.area-btn').forEach(btn => btn.onclick = () => {
+          shape = btn.dataset.shape;
+          root.querySelectorAll('.area-btn').forEach(b => b.className = `area-btn px-3 py-1.5 rounded-xl font-semibold border cursor-pointer ${b.dataset.shape===shape?'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]':'bg-[var(--background)] border-[var(--border)]'}`);
+          drawShape();
+        });
+        drawShape();
+      } else if (type === 'round') {
+        root.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="flex items-center gap-2">숫자 <input id="rd-n" type="number" min="0" max="99999" value="347" class="w-28 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-bold text-sm" /></label>
+              <select id="rd-p" class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold">
+                <option value="10">십의 자리까지</option>
+                <option value="100" selected>백의 자리까지</option>
+                <option value="1000">천의 자리까지</option>
+              </select>
+            </div>
+            <div id="rd-out" class="grid grid-cols-3 gap-2.5 text-center"></div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+              <div class="font-bold">수직선 범위 미리보기 (10 이상 15 미만)</div>
+              <svg viewBox="0 0 320 48" class="w-full max-w-[340px] h-12">
+                <line x1="20" y1="26" x2="300" y2="26" stroke="var(--border)" stroke-width="2"/>
+                <line x1="100" y1="26" x2="240" y2="26" stroke="var(--primary)" stroke-width="5"/>
+                <circle cx="100" cy="26" r="6" fill="var(--primary)"/>
+                <circle cx="240" cy="26" r="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+                <text x="100" y="44" text-anchor="middle" fill="var(--foreground)" font-size="12">10 (포함 ●)</text>
+                <text x="240" y="44" text-anchor="middle" fill="var(--foreground)" font-size="12">15 (미포함 ○)</text>
+              </svg>
+            </div>
+          </div>`;
+        const draw = () => {
+          const n = Math.max(0, Number($('rd-n').value) || 0), p = Number($('rd-p').value);
+          $('rd-out').innerHTML = `
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">올림</div><div class="mt-1 text-lg font-bold">${Math.ceil(n / p) * p}</div></div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">버림</div><div class="mt-1 text-lg font-bold">${Math.floor(n / p) * p}</div></div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--primary)]"><div class="text-[var(--muted-foreground)]">반올림</div><div class="mt-1 text-lg font-bold text-[var(--primary)]">${Math.round(n / p) * p}</div></div>`;
+        };
+        $('rd-n').oninput = draw; $('rd-p').onchange = draw; draw();
+      } else if (type === 'fracMul') {
+        root.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-center gap-2 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <input id="fm-n1" type="number" min="1" max="9" value="2" class="w-12 p-1.5 text-center rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold" /> /
+              <input id="fm-d1" type="number" min="2" max="9" value="3" class="w-12 p-1.5 text-center rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold" />
+              <span class="font-bold text-sm px-1">×</span>
+              <input id="fm-n2" type="number" min="1" max="9" value="3" class="w-12 p-1.5 text-center rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold" /> /
+              <input id="fm-d2" type="number" min="2" max="9" value="4" class="w-12 p-1.5 text-center rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold" />
+            </div>
+            <div id="fm-out" class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-2"></div>
+          </div>`;
+        const draw = () => {
+          const n1 = Math.max(1, Number($('fm-n1').value)||1), d1 = Math.max(2, Number($('fm-d1').value)||2);
+          const n2 = Math.max(1, Number($('fm-n2').value)||1), d2 = Math.max(2, Number($('fm-d2').value)||2);
+          const rn = n1 * n2, rd = d1 * d2, g = gcd(rn, rd);
+          $('fm-out').innerHTML = `
+            <div class="text-[var(--muted-foreground)]">분자끼리(${n1}×${n2}), 분모끼리(${d1}×${d2}) → ${fracHtml(rn, rd)}</div>
+            <div class="text-sm font-bold text-[var(--success)]">기약분수 정답: ${fracHtml(rn/g, rd/g)}</div>`;
+        };
+        ['fm-n1','fm-d1','fm-n2','fm-d2'].forEach(id => $(id).oninput = draw);
+        draw();
+      } else if (type === 'symmetry') {
+        root.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-2">
+              <div class="font-bold">선대칭도형 (대칭축 기준 접기)</div>
+              <svg viewBox="0 0 180 120" class="w-full max-w-[180px] mx-auto h-28">
+                <polygon points="90,15 145,55 125,105 55,105 35,55" fill="var(--primary)" fill-opacity="0.2" stroke="var(--primary)" stroke-width="2.5"/>
+                <line x1="90" y1="6" x2="90" y2="114" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 3"/>
+                <text x="90" y="118" text-anchor="middle" fill="var(--error)" font-size="12"></text>
+              </svg>
+              <div class="text-[var(--muted-foreground)]">빨간 점선(대칭축)을 따라 접으면 완전히 겹쳐요.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-2">
+              <div class="font-bold">점대칭도형 (중심 기준 180° 회전)</div>
+              <svg viewBox="0 0 180 120" class="w-full max-w-[180px] mx-auto h-28">
+                <polygon points="55,25 150,25 125,95 30,95" fill="var(--success)" fill-opacity="0.2" stroke="var(--success)" stroke-width="2.5"/>
+                <line x1="55" y1="25" x2="125" y2="95" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <line x1="150" y1="25" x2="30" y2="95" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="90" cy="60" r="5" fill="var(--error)"/>
+              </svg>
+              <div class="text-[var(--muted-foreground)]">평행사변형: 빨간 점을 중심으로 180° 돌리면 겹쳐요.</div>
+            </div>
+          </div>`;
+      } else if (type === 'decMul') {
+        root.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <input id="dm-a" type="number" step="0.1" value="1.2" class="w-24 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-bold text-sm text-center" />
+              <span class="font-bold text-base">×</span>
+              <input id="dm-b" type="number" step="0.1" value="0.3" class="w-24 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-bold text-sm text-center" />
+            </div>
+            <div id="dm-out" class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center space-y-1.5"></div>
+          </div>`;
+        const places = s => (s.includes('.') ? s.split('.')[1].replace(/0+$/, '').length : 0);
+        const draw = () => {
+          const sa = String($('dm-a').value || '0'), sb = String($('dm-b').value || '0');
+          const a = parseFloat(sa) || 0, b = parseFloat(sb) || 0;
+          const pa = places(sa), pb = places(sb);
+          const ia = Math.round(a * Math.pow(10, pa)), ib = Math.round(b * Math.pow(10, pb));
+          const res = Number((a * b).toFixed(pa + pb));
+          $('dm-out').innerHTML = `
+            <div class="text-[var(--muted-foreground)]">① 자연수 곱셈: ${ia} × ${ib} = <strong>${ia * ib}</strong></div>
+            <div class="text-[var(--muted-foreground)]">② 소수 아래 자릿수: ${pa}자리 + ${pb}자리 = <strong>${pa + pb}자리</strong></div>
+            <div class="text-base font-bold text-[var(--success)]">정답: ${res}</div>`;
+        };
+        $('dm-a').oninput = draw; $('dm-b').oninput = draw; draw();
+      } else if (type === 'cube') {
+        root.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="flex gap-2">
+              <button id="cb-iso" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">겨냥도 보기</button>
+              <button id="cb-net" class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">전개도 보기 (마주 보는 면 색 비교)</button>
+            </div>
+            <div id="cb-view" class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex justify-center"></div>
+          </div>`;
+        const showIso = () => {
+          $('cb-iso').className = 'px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer';
+          $('cb-net').className = 'px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer';
+          $('cb-view').innerHTML = `
+            <svg viewBox="0 0 220 150" class="w-full max-w-[230px] h-36">
+              <polygon points="60,50 140,50 140,120 60,120" fill="var(--primary)" fill-opacity="0.14" stroke="var(--foreground)" stroke-width="2"/>
+              <polygon points="60,50 95,22 175,22 140,50" fill="var(--success)" fill-opacity="0.16" stroke="var(--foreground)" stroke-width="2"/>
+              <polygon points="140,50 175,22 175,92 140,120" fill="var(--warning)" fill-opacity="0.16" stroke="var(--foreground)" stroke-width="2"/>
+              <line x1="95" y1="22" x2="95" y2="92" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="95" y1="92" x2="175" y2="92" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="95" y1="92" x2="60" y2="120" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="110" y="142" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">점선 = 보이지 않는 모서리</text>
+            </svg>`;
+        };
+        const showNet = () => {
+          $('cb-net').className = 'px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer';
+          $('cb-iso').className = 'px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer';
+          $('cb-view').innerHTML = `
+            <svg viewBox="0 0 220 155" class="w-full max-w-[230px] h-36">
+              <rect x="65" y="10" width="40" height="40" fill="var(--success)" fill-opacity="0.35" stroke="var(--foreground)" stroke-width="2"/>
+              <rect x="25" y="50" width="40" height="40" fill="var(--warning)" fill-opacity="0.35" stroke="var(--foreground)" stroke-width="2"/>
+              <rect x="65" y="50" width="40" height="40" fill="var(--primary)" fill-opacity="0.35" stroke="var(--foreground)" stroke-width="2"/>
+              <rect x="105" y="50" width="40" height="40" fill="var(--warning)" fill-opacity="0.35" stroke="var(--foreground)" stroke-width="2"/>
+              <rect x="145" y="50" width="40" height="40" fill="var(--primary)" fill-opacity="0.35" stroke="var(--foreground)" stroke-width="2"/>
+              <rect x="65" y="90" width="40" height="40" fill="var(--success)" fill-opacity="0.35" stroke="var(--foreground)" stroke-width="2"/>
+              <text x="110" y="148" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">같은 색 = 접었을 때 마주 보는 면</text>
+            </svg>`;
+        };
+        $('cb-iso').onclick = showIso; $('cb-net').onclick = showNet; showIso();
+      } else if (type === 'avg') {
+        root.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <label class="block space-y-1">
+              <span class="font-semibold">쉼표(,)로 숫자를 입력해 보세요:</span>
+              <input id="avg-in" type="text" value="80, 90, 85, 100, 95" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm font-semibold" />
+            </label>
+            <div id="avg-out" class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3"></div>
+          </div>`;
+        const draw = () => {
+          const nums = $('avg-in').value.split(',').map(s => Number(s.trim())).filter(n => !Number.isNaN(n) && n >= 0);
+          if (!nums.length) { $('avg-out').innerHTML = '<div class="text-[var(--error)]">숫자를 1개 이상 입력해 주세요.</div>'; return; }
+          const sum = nums.reduce((a, b) => a + b, 0);
+          const avg = sum / nums.length;
+          const max = Math.max(...nums, avg, 1);
+          const bars = nums.map((n, i) => {
+            const h = Math.round((n / max) * 90);
+            const w = Math.max(22, Math.floor(220 / nums.length) - 8);
+            const x = 30 + i * (w + 8);
+            return `<rect x="${x}" y="${105 - h}" width="${w}" height="${h}" rx="4" fill="var(--primary)" fill-opacity="0.75"/>
+                    <text x="${x + w/2}" y="${120}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${n}</text>`;
+          }).join('');
+          const avgY = 105 - Math.round((avg / max) * 90);
+          $('avg-out').innerHTML = `
+            <div class="text-sm font-bold text-center">합계 ${sum} ÷ ${nums.length}개 = <span class="text-[var(--success)]">평균 ${Number(avg.toFixed(2))}</span></div>
+            <svg viewBox="0 0 280 130" class="w-full max-w-[320px] mx-auto h-32">
+              <line x1="20" y1="105" x2="265" y2="105" stroke="var(--border)" stroke-width="1.5"/>
+              ${bars}
+              <line x1="20" y1="${avgY}" x2="265" y2="${avgY}" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 3"/>
+            </svg>`;
+        };
+        $('avg-in').oninput = draw; draw();
+      }
+    }
+
+    // ---------- Formulas Tab ----------
+    function renderFormulas() {
+      $('formulas-container').innerHTML = FORMULAS.map(f => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--primary)]">${f.sem}</span>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">${esc(f.title)}</h3>
+          </div>
+          <ul class="space-y-1.5 text-xs text-[var(--foreground)]">
+            ${f.items.map(it => `<li class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">${esc(it)}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // ---------- Quiz Tab ----------
+    function shuffle(a) { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+    function startQuiz(customList = null) {
+      const scope = $('quiz-scope').value;
+      const pool = customList || QUIZ_BANK.filter(x => scope === 'all' || String(x.sem) === scope);
+      const count = customList ? pool.length : Math.min(Number($('quiz-count').value), pool.length);
+      state.quizList = shuffle(pool).slice(0, count);
+      state.quizIdx = 0; state.quizScore = 0; state.quizWrong = []; state.quizAnswered = false;
+      $('quiz-setup').classList.add('hidden');
+      $('quiz-result').classList.add('hidden');
+      $('quiz-active').classList.remove('hidden');
+      renderQuizQ();
+    }
+
+    function renderQuizQ() {
+      const q = state.quizList[state.quizIdx];
+      state.quizAnswered = false;
+      $('quiz-prog').textContent = `${state.quizIdx + 1} / ${state.quizList.length}`;
+      $('quiz-score').textContent = state.quizScore;
+      $('quiz-bar').style.width = `${((state.quizIdx + 1) / state.quizList.length) * 100}%`;
+      $('quiz-unit-badge').textContent = q.unit;
+      $('quiz-q').textContent = q.q;
+      const opts = shuffle(q.opts.map((t, i) => ({ t, isAns: i === q.ans })));
+      $('quiz-options').innerHTML = opts.map((o, idx) => `
+        <button data-ok="${o.isAns ? '1' : '0'}" class="q-opt w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-left text-sm font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition-all flex items-center gap-3 cursor-pointer">
+          <span class="w-6 h-6 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-xs text-[var(--muted-foreground)] shrink-0">${idx + 1}</span>
+          <span>${esc(o.t)}</span>
+        </button>
+      `).join('');
+      $('quiz-explain').classList.add('hidden');
+      $('quiz-next-btn').classList.add('hidden');
+    }
+
+    $('quiz-options').addEventListener('click', e => {
+      const btn = e.target.closest('.q-opt');
+      if (!btn || state.quizAnswered) return;
+      state.quizAnswered = true;
+      const q = state.quizList[state.quizIdx];
+      const ok = btn.dataset.ok === '1';
+      if (ok) state.quizScore++; else state.quizWrong.push(q);
+      $('quiz-score').textContent = state.quizScore;
+      document.querySelectorAll('.q-opt').forEach(b => {
+        b.disabled = true; b.classList.remove('cursor-pointer', 'hover:border-[var(--primary)]');
+        if (b.dataset.ok === '1') { b.style.borderColor = 'var(--success)'; b.style.color = 'var(--success)'; }
+        else if (b === btn && !ok) { b.style.borderColor = 'var(--error)'; b.style.color = 'var(--error)'; b.classList.add('shake'); }
+        else b.style.opacity = '0.55';
+      });
+      const ex = $('quiz-explain');
+      ex.classList.remove('hidden');
+      ex.style.borderColor = ok ? 'var(--success)' : 'var(--error)';
+      ex.innerHTML = `<div class="font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'}">${ok ? '정답이에요! 👍' : `아쉬워요! 정답: ${esc(q.opts[q.ans])}`}</div><div class="text-xs text-[var(--muted-foreground)]">${esc(q.exp)}</div>`;
+      $('quiz-next-btn').textContent = state.quizIdx + 1 === state.quizList.length ? '결과 보기' : '다음 문제 →';
+      $('quiz-next-btn').classList.remove('hidden');
+    });
+
+    $('quiz-next-btn').onclick = () => {
+      if (state.quizIdx + 1 < state.quizList.length) { state.quizIdx++; renderQuizQ(); }
+      else {
+        const total = state.quizList.length, pct = Math.round((state.quizScore / total) * 100);
+        if (state.bestQuiz === null || pct > state.bestQuiz) { state.bestQuiz = pct; saveState(); updateHeaderProgress(); }
+        $('quiz-active').classList.add('hidden');
+        $('quiz-result').classList.remove('hidden');
+        $('quiz-res-score').textContent = `${state.quizScore}/${total}`;
+        $('quiz-res-pct').textContent = `${pct}%`;
+        $('quiz-res-wrong').textContent = state.quizWrong.length;
+        $('quiz-emoji').textContent = pct === 100 ? '🏆' : pct >= 80 ? '🎉' : pct >= 60 ? '😊' : '💪';
+        $('quiz-msg').textContent = pct === 100 ? '완벽해요! 5학년 수학 개념 마스터!' : pct >= 80 ? '아주 잘했어요! 자신감을 가져도 좋아요!' : '틀린 문제의 해설을 보고 한 번 더 풀어 보세요!';
+        if (state.quizWrong.length) {
+          $('quiz-wrong-wrap').classList.remove('hidden');
+          $('quiz-retry-wrong').classList.remove('hidden');
+          $('quiz-wrong-list').innerHTML = state.quizWrong.map(w => `<div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-1"><div class="font-bold">${esc(w.q)}</div><div class="text-[var(--success)] font-semibold">정답: ${esc(w.opts[w.ans])}</div><div class="text-[var(--muted-foreground)]">${esc(w.exp)}</div></div>`).join('');
+        } else {
+          $('quiz-wrong-wrap').classList.add('hidden');
+          $('quiz-retry-wrong').classList.add('hidden');
+        }
+      }
+    };
+
+    // ---------- Event Wiring ----------
+    document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    document.querySelectorAll('.sem-btn').forEach(b => b.onclick = () => { state.sem = b.dataset.sem; renderUnitsGrid(); });
+    $('unit-search').oninput = e => { state.search = e.target.value; renderUnitsGrid(); };
+    $('units-grid').onclick = e => { const b = e.target.closest('[data-open-unit]'); if (b) openUnit(b.dataset.openUnit); };
+    $('back-to-units').onclick = () => { $('unit-detail-wrap').classList.add('hidden'); $('units-list-wrap').classList.remove('hidden'); renderUnitsGrid(); };
+    $('unit-toggle-done').onclick = () => {
+      if (!state.activeUnitId) return;
+      if (state.done.has(state.activeUnitId)) state.done.delete(state.activeUnitId);
+      else state.done.add(state.activeUnitId);
+      saveState(); updateHeaderProgress(); renderDoneToggleBtn(state.activeUnitId);
+    };
+    $('unit-prev-btn').onclick = () => { const i = UNITS.findIndex(u => u.id === state.activeUnitId); if (i > 0) openUnit(UNITS[i - 1].id); };
+    $('unit-next-btn').onclick = () => { const i = UNITS.findIndex(u => u.id === state.activeUnitId); if (i >= 0 && i < UNITS.length - 1) openUnit(UNITS[i + 1].id); };
+    $('reset-btn').onclick = () => {
+      if (!confirm('완료한 단원과 퀴즈 점수를 모두 초기화할까요?')) return;
+      state.done.clear(); state.bestQuiz = null; saveState(); updateHeaderProgress();
+      if (state.activeUnitId) renderDoneToggleBtn(state.activeUnitId);
+      renderUnitsGrid(); showToast('진도가 초기화되었습니다.');
+    };
+    $('quiz-start-btn').onclick = () => startQuiz();
+    $('quiz-retry-wrong').onclick = () => startQuiz([...state.quizWrong]);
+    $('quiz-restart').onclick = () => { $('quiz-result').classList.add('hidden'); $('quiz-setup').classList.remove('hidden'); };
+
+    updateHeaderProgress();
+    renderUnitsGrid();
+    switchTab('units');
+  </script>
+</body>
+</html>
